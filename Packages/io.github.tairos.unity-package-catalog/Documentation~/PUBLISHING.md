@@ -2,7 +2,7 @@
 
 ## Repository identity
 
-- Repository: https://github.com/Tairos/UnityPackageCatalog
+- Repository: https://github.com/Tairos/unity-package-catalog
 - Package ID: `io.github.tairos.unity-package-catalog`
 - Package display name: Unity Package Catalog
 - License: `0BSD` (no attribution requirement); root `LICENSE` and package `LICENSE.md`

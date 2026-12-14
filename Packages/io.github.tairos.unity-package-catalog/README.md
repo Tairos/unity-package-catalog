@@ -2,7 +2,7 @@
 
 A Unity Editor extension for curated package collections in the native Package Manager. Combine Git repositories, local packages, UPM registry packages, and owned Asset Store items in `.upcjson` assets. Each catalogue adds a source under **Sources**. Separate `.upcbuiltinjson` presets configure engine modules through explicit Preview/Apply actions.
 
-For screenshots and an overview, see [Tairos/UnityPackageCatalog](https://github.com/Tairos/UnityPackageCatalog).
+For screenshots and an overview, see [Tairos/unity-package-catalog](https://github.com/Tairos/unity-package-catalog).
 
 **Compatibility:** tested with Unity **6000.6.0f1** and **6000.7.0f1**. The Package Manager adapter targets Unity **6000.6** and **6000.7** and uses undocumented internals. Other minor versions require a compatible adapter and testing. This is an experimental editor-only package.
 
@@ -11,7 +11,7 @@ For screenshots and an overview, see [Tairos/UnityPackageCatalog](https://github
 Choose **+ → Install package from Git URL** in Package Manager:
 
 ```text
-https://github.com/Tairos/UnityPackageCatalog.git?path=/Packages/io.github.tairos.unity-package-catalog
+https://github.com/Tairos/unity-package-catalog.git?path=/Packages/io.github.tairos.unity-package-catalog
 ```
 
 Append `#<commit-or-release-tag>` with an existing revision to pin an installation. Git must be available to Unity. Unity CLI/Pipeline is used by the development project and is not required by the distributed tool.

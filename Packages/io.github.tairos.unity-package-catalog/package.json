@@ -28,6 +28,6 @@
     "asset-store",
     "built-in-presets"
   ],
-  "documentationUrl": "https://github.com/Tairos/UnityPackageCatalog/blob/main/Packages/io.github.tairos.unity-package-catalog/README.md",
+  "documentationUrl": "https://github.com/Tairos/unity-package-catalog/blob/main/Packages/io.github.tairos.unity-package-catalog/README.md",
   "license": "0BSD"
 }
