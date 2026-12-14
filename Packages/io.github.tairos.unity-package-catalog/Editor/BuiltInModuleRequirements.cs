@@ -9,6 +9,10 @@ using UnityEngine;
 namespace UnityPackageCatalog
 {
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    // Editor state is reset by domain reload, as on 6000.6; opt out of 6000.7's automatic statics cleanup.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class BuiltInModuleRequirements
     {
         const string PendingKey = "UnityPackageCatalog.PendingModuleRules";

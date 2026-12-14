@@ -6,8 +6,8 @@
 - Package ID: `io.github.tairos.unity-package-catalog`
 - Package display name: Unity Package Catalog
 - License: `0BSD` (no attribution requirement); root `LICENSE` and package `LICENSE.md`
-- Current package version: `0.1.0-experimental.5`
-- Supported native adapter: Unity 6000.6; tested Editor: 6000.6.0f1
+- Current package version: `0.2.0-experimental.1`
+- Supported native adapter: Unity 6000.6 and 6000.7; tested Editors: 6000.6.0f1, 6000.7.0f1
 
 Suggested GitHub description:
 
@@ -41,6 +41,6 @@ Captures use temporary examples in a disposable consumer. Temporary catalogue fi
 2. Commit the finished source, documentation, example assets, and `.meta` files. Keep local/personal catalogues, generated test results, caches, and temporary screenshots out of the commit.
 3. Complete the concrete lifecycle follow-ups in [TESTING.md](../TESTING.md), including a full restart and clean-consumer installation through the public Git URL.
 4. Update `package.json` to the version you intend to publish and create a matching Git tag. Only advertise install URLs using tags that exist.
-5. Keep the experimental/Unity 6000.6 compatibility statement visible until wider compatibility is tested.
+5. Keep the experimental/Unity 6000.6–6000.7 compatibility statement visible until wider compatibility is tested.
 
 The repository description and discovery topics have been updated on GitHub. Documentation, screenshots, license, and source changes remain local until committed and pushed. Tagging a release and publishing packages are separate actions.

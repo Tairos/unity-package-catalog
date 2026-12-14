@@ -4,7 +4,7 @@
 
 Git repositories · Local packages · Unity packages · Asset Store collections
 
-![Unity 6000.6](https://img.shields.io/badge/Unity-6000.6-222222?logo=unity)
+![Unity 6000.6 | 6000.7](https://img.shields.io/badge/Unity-6000.6%20%7C%206000.7-222222?logo=unity)
 ![Experimental](https://img.shields.io/badge/status-experimental-e6a23c)
 ![Editor only](https://img.shields.io/badge/editor-only-258b91)
 [![0BSD license](https://img.shields.io/badge/license-0BSD-258b91)](LICENSE)
@@ -15,7 +15,7 @@ Create collections for different projects or workflows, then install only the pa
 
 ![A Project Essentials catalogue under Sources, with native Git, Local, UPM, and Asset Store groups and package details](.github/images/package-manager.png)
 
-> **Experimental compatibility:** tested with Unity **6000.6.0f1**. The native Package Manager integration uses undocumented Unity internals and targets Unity **6000.6**. Other Unity minor versions are not supported by the current adapter.
+> **Experimental compatibility:** tested with Unity **6000.6.0f1** and **6000.7.0f1**. The native Package Manager integration uses undocumented Unity internals and targets Unity **6000.6** and **6000.7**. Other Unity minor versions are not supported by the current adapter.
 
 ## What you get
 

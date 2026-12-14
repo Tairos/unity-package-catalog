@@ -14,10 +14,16 @@ namespace UnityPackageCatalog
 {
     // All unsupported Unity internals are isolated here. No Unity reference-source code is vendored.
     [InitializeOnLoad]
+#if UNITY_6000_7_OR_NEWER
+    // Editor state is reset by domain reload, as on 6000.6; opt out of 6000.7's automatic statics cleanup.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class NativeCatalogBridge
     {
         const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.FlattenHierarchy;
         const string Namespace = "UnityEditor.PackageManager.UI.Internal.";
+        // Editor minor versions whose Package Manager internals have been checked against this adapter.
+        internal static readonly string[] SupportedVersions = { "6000.6", "6000.7" };
         static CatalogDocument document;
         static CatalogSource[] sources = Array.Empty<CatalogSource>();
         static readonly Dictionary<string, object> catalogPages = new Dictionary<string, object>();
@@ -49,6 +55,9 @@ namespace UnityPackageCatalog
             Status = CatalogSettings.Enabled ? "Waiting for Package Manager." : "Disabled.";
         }
 
+        internal static bool IsSupportedVersion(string unityVersion) =>
+            SupportedVersions.Any(version => unityVersion.StartsWith(version + ".", StringComparison.Ordinal));
+
         public static void RequestOpen(string path = null) { if (!string.IsNullOrEmpty(path)) { var guid = AssetDatabase.AssetPathToGUID(path); requestedPageId = string.IsNullOrEmpty(guid) ? null : "Extension/UnityPackageCatalog." + guid; } openRequested = true; nextTick = 0; }
 
         static void Tick()
@@ -58,8 +67,8 @@ namespace UnityPackageCatalog
             nextTick = EditorApplication.timeSinceStartup + 0.75;
             try
             {
-                if (!Application.unityVersion.StartsWith("6000.6.", StringComparison.Ordinal))
-                    throw new NotSupportedException("Package Catalog currently supports Unity 6000.6. This Editor needs a compatible adapter.");
+                if (!IsSupportedVersion(Application.unityVersion))
+                    throw new NotSupportedException("Package Catalog currently supports Unity " + string.Join(" and ", SupportedVersions) + ". This Editor needs a compatible adapter.");
                 var windowType = FindType("UnityEditor.PackageManager.UI.PackageManagerWindow");
                 var window = Resources.FindObjectsOfTypeAll(windowType).OfType<EditorWindow>().FirstOrDefault();
                 if (window == null)
@@ -281,7 +290,7 @@ namespace UnityPackageCatalog
             if (!(bool)GetProperty(Service("IUnityConnectProxy"), "isUserLoggedIn"))
                 return label + "sign in to Unity to access owned assets.";
             var fetch = Invoke(Service("IFetchStatusTracker"), "GetProductInfoFetchStatus", entry.assetStoreProductId);
-            var error = GetField(fetch, "error");
+            var error = GetMember(fetch, "error");
             if (error != null) return label + "Unity could not load product metadata: " + GetProperty(error, "message") + ". Turn catalogue integration off and on to retry.";
             if (!IsAssetOwned(entry.assetStoreProductId))
                 return label + (EditorApplication.timeSinceStartup - assetFetchStarted < 30
@@ -307,7 +316,7 @@ namespace UnityPackageCatalog
         internal static string PrepareImportAsset(long id, ref bool downloadRequested)
         {
             var fetch = Invoke(Service("IFetchStatusTracker"), "GetProductInfoFetchStatus", id);
-            var error = GetField(fetch, "error");
+            var error = GetMember(fetch, "error");
             if (error != null) throw new InvalidOperationException((string)GetProperty(error, "message"));
             if (!IsAssetOwned(id)) return null;
             var local = Invoke(Service("IAssetStoreCache"), "GetLocalInfo", id);
@@ -483,6 +492,12 @@ namespace UnityPackageCatalog
         static void SetField(object target, string name, object value) => Field(target, name).SetValue(target, value);
         static object GetProperty(object target, string name) => target.GetType().GetProperty(name, Flags).GetValue(target);
         static void SetProperty(object target, string name, object value) => target.GetType().GetProperty(name, Flags).SetValue(target, value);
+        // Reads a field or a property: 6000.7 exposes FetchStatus.error as a property; the 6000.6 adapter read it as a field.
+        static object GetMember(object target, string name)
+        {
+            var property = target.GetType().GetProperty(name, Flags);
+            return property != null ? property.GetValue(target) : GetField(target, name);
+        }
         static object Invoke(object target, string name, params object[] args)
         {
             var methods = target.GetType().GetMethods(Flags).Where(m => m.Name == name && !m.IsGenericMethod && m.GetParameters().Length == args.Length);

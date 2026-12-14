@@ -12,7 +12,7 @@
 
 Each catalogue registers its own `ExtensionPageArgs` filter and group-name callback. Rows move into the existing Sources foldout. Git/local entries missing from Unity's database receive a synthetic uninstalled package/version record. Unity owns installed records, operations, registry metadata, Asset Store metadata, and Download/Import controls. Synthetic records are removed only when the database still contains the exact object created by this tool.
 
-The single-version `UpmVersionList` is allocated without its normal constructor, which expects registry/cache data. The version list and installed/recommended/update indices are populated explicitly. This uses unsupported internals and is isolated to the Unity 6000.6 adapter.
+The single-version `UpmVersionList` is allocated without its normal constructor, which expects registry/cache data. The version list and installed/recommended/update indices are populated explicitly. This uses unsupported internals and is isolated to the Unity 6000.6/6000.7 adapter.
 
 Source refresh waits for active package operations, preserves active page identity, and retains the last valid source set if files become invalid. Duplicate package IDs across catalogues must agree on source and version because Unity shares one installed package set across the project. Native group labels default to Git, Local, UPM, and Asset Store; package group overrides are supported.
 
@@ -26,4 +26,4 @@ The global integration switch controls package Sources only; presets remain usab
 
 ## Compatibility boundary
 
-The adapter currently accepts Unity 6000.6. Internal service names, extension fields, and version models can change in other Editor versions. Unsupported versions stop the adapter with a diagnostic; compatibility requires explicit testing and adapters. Automatic remote catalogue cloning/updating is not implemented.
+The adapter currently accepts Unity 6000.6 and 6000.7 (`NativeCatalogBridge.SupportedVersions`). Internal service names, extension fields, and version models can change in other Editor versions. On 6000.7, every internal the bridge uses resolves with the same shape except `FetchStatus.error`, which is a property there (the 6000.6 adapter read it as a field); the bridge reads either. 6000.7 also adds an analyzer that requires an explicit statics-cleanup policy: the stateful editor classes opt out with `NoAutoStaticsCleanup` behind `UNITY_6000_7_OR_NEWER`, keeping 6000.6's domain-reload behaviour. Unsupported versions stop the adapter with a diagnostic; compatibility requires explicit testing and adapters. Automatic remote catalogue cloning/updating is not implemented.

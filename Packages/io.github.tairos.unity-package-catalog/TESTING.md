@@ -1,6 +1,6 @@
 # Testing Unity Package Catalog
 
-Current automated run: **55 EditMode tests passed, 0 failed** on **Unity 6000.6.0f1**. Other Unity minor versions are not supported by the current Package Manager adapter.
+Current automated run: **82 EditMode tests passed, 0 failed** on **Unity 6000.7.0f1** (development project) and on **Unity 6000.6.0f1** (disposable project embedding the package). Other Unity minor versions are not supported by the current Package Manager adapter.
 
 ## Verified behaviour
 
@@ -13,6 +13,8 @@ Current automated run: **55 EditMode tests passed, 0 failed** on **Unity 6000.6.
 | Unlisted modules unchanged by the planner; preset preview works with catalogue integration disabled | Automated tests and live preview |
 | Importer/main-asset MonoScript references; inline Inspector controls, save, and dirty-state tracking | Automated attached-panel tests and live Inspector checks |
 | Sidebar rebuild preserves one catalogue row under Sources | Regression test and live undock/recompile check |
+| Unity 6000.7 adapter: every internal type, member, and signature the bridge uses resolves; catalogue under Sources with native Local group, details, Install, and Remove (package stays listed, manifest restored) | Reflection probe and live development-project check on 6000.7.0f1 |
+| Supported-version gate accepts 6000.6/6000.7 only | Automated tests |
 | Mixed Git/local/registry/Asset Store catalogue with native groups, details, Install, and Download controls | Live disposable consumer; README screenshots |
 | Discovery of a catalogue inside an installed package | Live consumer import/discovery check, then temporary files removed |
 | Multiple source entries, Preferences asset selection, scrolling, and recompile/reopen recovery | Live consumer; earlier implementation checks |
@@ -26,7 +28,7 @@ These results describe exercised behaviour, not support for every Unity version 
 
 ## Development example
 
-Open the repository's development project in Unity 6000.6.0f1. `Assets/PackageCatalogs/Example Packages.upcjson` references two harmless documentation-only local packages. In Package Manager, choose **Sources → Example Packages**.
+Open the repository's development project in Unity 6000.7.0f1. `Assets/PackageCatalogs/Example Packages.upcjson` references two harmless documentation-only local packages. In Package Manager, choose **Sources → Example Packages**.
 
 1. Select Alpha/Beta and verify native details and Install.
 2. Install a demo, then use **Manage → Remove**. It should remain listed and available to reinstall.
@@ -66,6 +68,7 @@ Keep generated XML/logs and test-only catalogues out of the public repository. A
 - Installation through the published Git URL into another clean consumer and, separately, another machine.
 - Current independent Built-in preset Apply/restore, including recompilation.
 - Complete Asset Store download/import in a disposable project; signed-out, unowned, unavailable/hidden product, network failure, and retry states.
+- Asset Store picker, Download, and Import on Unity 6000.7 with a signed-in account (the internals resolve; the flow has not been exercised live on 6000.7).
 - Explicit compatibility testing before introducing adapters for other Unity minor versions.
 
 For issues, include exact Unity/OS versions, reproduction steps, expected/actual behaviour, and redacted Console diagnostics. Do not attach private catalogues, credential-bearing URLs, or personal manifests.

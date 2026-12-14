@@ -4,7 +4,7 @@ A Unity Editor extension for curated package collections in the native Package M
 
 For screenshots and an overview, see [Tairos/UnityPackageCatalog](https://github.com/Tairos/UnityPackageCatalog).
 
-**Compatibility:** tested with Unity **6000.6.0f1**. The Package Manager adapter targets Unity **6000.6** and uses undocumented internals. Other minor versions require a compatible adapter and testing. This is an experimental editor-only package.
+**Compatibility:** tested with Unity **6000.6.0f1** and **6000.7.0f1**. The Package Manager adapter targets Unity **6000.6** and **6000.7** and uses undocumented internals. Other minor versions require a compatible adapter and testing. This is an experimental editor-only package.
 
 ## Installation
 
